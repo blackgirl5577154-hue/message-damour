@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Message d'Amour ❤️</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <button id="music-toggle" class="music-btn hidden" aria-label="Contrôler la musique">🎵</button>
+
+    <div class="romantic-bg">
+        <div class="corner-rose top-left">🌹</div>
+        <div class="corner-rose top-right">🌹</div>
+        <div class="corner-rose bottom-left">🌸</div>
+        <div class="corner-rose bottom-right">🌹</div>
+        <div id="petals-container"></div>
+        <div id="sparkles-container"></div>
+    </div>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <main class="app-container">
+
+        <section id="step-welcome" class="screen active">
+            <div class="glass-card fade-in-up">
+                <div class="gold-divider">✨ ❤️ ✨</div>
+                <h1 class="main-title">Pour toi… ❤️</h1>
+                <p class="subtitle">Une petite surprise t'attend pour commencer cette nouvelle année…</p>
+                <button id="btn-start" class="btn-primary pulse-anim">Découvrir mon message ❤️</button>
+            </div>
+        </section>
+
+        <section id="step-verify-1" class="screen hidden">
+            <div class="glass-card fade-in-up">
+                <div class="step-indicator">Étape 1 sur 2</div>
+                <h2 class="question-title">Est-ce que vous êtes Monsieur Alpha Traoré ?</h2>
+                
+                <div id="verify-1-choices" class="btn-group">
+                    <button id="btn-yes" class="btn-primary">Oui ❤️</button>
+                    <button id="btn-no" class="btn-secondary">Non 🙈</button>
+                </div>
+
+                <div id="verify-1-error" class="error-box hidden">
+                    <p class="error-text">Oups ! 🤭 Cette surprise n'est pas pour vous…</p>
+                    <button id="btn-retry-1" class="btn-primary">Réessayer ❤️</button>
+                </div>
+
+                <button class="btn-back" data-target="step-welcome">← Retour à l'accueil</button>
+            </div>
+        </section>
+
+        <section id="step-verify-2" class="screen hidden">
+            <div class="glass-card fade-in-up">
+                <div class="step-indicator">Étape 2 sur 2</div>
+                <h2 class="question-title">Petite vérification ludique… 🤭</h2>
+                <p class="instruction-text">Entrez votre date de naissance exacte pour débloquer la surprise :</p>
+                
+                <form id="dob-form" class="dob-form">
+                    <input type="text" id="dob-input" placeholder="JJ/MM/AAAA" maxlength="10" inputmode="numeric" required autocomplete="off">
+                    <button type="submit" id="btn-submit-dob" class="btn-primary">Valider ✨</button>
+                </form>
+
+                <div id="verify-2-error" class="error-box hidden">
+                    <p class="error-text">Hmm… 🤭 Il semblerait qu'il y ait une petite erreur. Réessayez !</p>
+                    <button id="btn-retry-2" class="btn-primary">Recommencer la vérification ❤️</button>
+                </div>
+
+                <button class="btn-back" data-target="step-verify-1">← Question précédente</button>
+            </div>
+        </section>
+
+        <section id="step-fireworks" class="screen hidden">
+            <div class="fireworks-overlay">
+                <h1 id="fw-text-1" class="fw-title hidden-text">SURPRISE ! 🎆❤️</h1>
+                <h2 id="fw-text-2" class="fw-subtitle hidden-text">Bonne année 2027, Monsieur Alpha !</h2>
+                <button id="btn-to-video" class="btn-gold hidden-btn">Continuer vers ta surprise ✨</button>
+            </div>
+        </section>
+
+        <section id="step-video" class="screen hidden">
+            <div class="glass-card fade-in-up">
+                <h2 class="question-title">Avant de découvrir mes mots, j'aimerais te montrer quelque chose… ❤️</h2>
+                
+                <div class="video-wrapper">
+                    <video id="local-video" controls playsinline preload="metadata">
+                        Votre navigateur ne supporte pas la lecture de vidéos.
+                    </video>
+                </div>
+
+                <button id="btn-to-letter" class="btn-primary">Lire ma lettre d'amour 💌</button>
+                <button class="btn-back" data-target="step-fireworks">← Revoir les feux d'artifice</button>
+            </div>
+        </section>
+
+        <section id="step-letter" class="screen hidden">
+            <div class="letter-paper fade-in-up">
+                <div class="letter-header">
+                    <span class="wax-seal">❤️</span>
+                    <div class="gold-line"></div>
+                </div>
+                
+                <div class="letter-content">
+                    <p class="letter-para">Mon amour ❤️, alors que cette nouvelle année 2027 commence 🎆✨, je voulais prendre un moment pour te dire à quel point tu comptes pour moi. 🥺</p>
+                    
+                    <p class="letter-para">Parfois, les gens pensent que lorsqu'on est jeunes, on ne connaît pas encore le véritable amour. Mais avec toi, j'ai la preuve chaque jour que c'est faux. ❤️ Ce que je ressens pour toi est profond, sincère et plus fort que tout ce que j'aurais pu imaginer. 🫶🏽</p>
+                    
+                    <p class="letter-para">L'année écoulée a été magnifique grâce à ta présence, à ton sourire 😊 et à la façon dont tu prends soin de moi. Tu es mon refuge 🏡, mon meilleur ami et l'homme qui fait battre mon cœur. ❤️ Entamer 2027 à tes côtés est le plus beau cadeau que je pouvais espérer. 🎁</p>
+                    
+                    <p class="letter-para">Nous avons encore toute la vie devant nous pour réaliser nos rêves 🌍, relever nos défis et grandir ensemble. Pour cette nouvelle année, je nous souhaite encore plus de complicité 🥰, de fous rires 😂, de projets réussis et d'amour. 💕</p>
+                    
+                    <p class="letter-para">Peu importe ce que 2027 nous réserve, tant que je tiens ta main, je sais que tout ira bien. 🤝❤️</p>
+                    
+                    <p class="letter-para signature">Bonne année, mon cœur ! 🎆❤️ Je t'aime à l'infini. ♾️💋</p>
+                </div>
+
+                <div class="letter-footer">
+                    <button id="btn-to-final" class="btn-primary">Découvrir la suite ✨</button>
+                    <button class="btn-back" data-target="step-video">← Retour à la vidéo</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="step-final" class="screen hidden">
+            <div class="glass-card final-card fade-in-up">
+                <div class="floating-hearts">💖 ✨ 💖</div>
+                
+                <div class="final-message">
+                    <p class="final-para">Et surtout, mon amour, que 2027 nous réserve encore de magnifiques souvenirs. ❤️</p>
+                    <p class="final-para">Merci d'être dans ma vie. Je t'aime infiniment. ♾️🥹</p>
+                    <p class="final-para highlight-final">À nous et à notre histoire ! 🥂❤️</p>
+                </div>
+
+                <div class="final-ornament">🌹 2027 🌹</div>
+                <button class="btn-back" data-target="step-letter">← Relire la lettre</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
